@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo Life Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+
+    
+
+    <main class="dashboard">
+
+      <!-- Greeting Section -->
+      <section id="greeting" class="section section--greeting" aria-label="Greeting">
+        <div class="greeting__clock">
+          <time id="clock-display" class="clock-display" aria-label="Current time">00:00:00</time>
+        </div>
+        <div class="greeting__date">
+          <time id="date-display" class="date-display" aria-label="Current date"></time>
+        </div>
+        <p id="greeting-text" class="greeting__text" aria-live="polite"></p>
+        <form class="greeting__name-form" id="name-form" aria-label="Set your name">
+          <label for="name-input" class="visually-hidden">Your name</label>
+          <input
+            type="text"
+            id="name-input"
+            class="greeting__name-input"
+            placeholder="Enter your name…"
+            maxlength="100"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn--primary" id="name-submit">Save</button>
+        </form>
+        <button type="button" class="btn btn--theme-toggle" id="theme-toggle" aria-label="Switch to dark theme">
+          Dark
+        </button>
+      </section>
+
+      <!-- Focus Timer Section -->
+      <section id="focus-timer" class="section section--focus-timer" aria-label="Focus Timer">
+        <h2 class="section__title">Focus Timer</h2>
+        <div class="timer__display-wrapper">
+          <output id="timer-display" class="timer__display" aria-label="Remaining time" aria-live="polite">25:00</output>
+        </div>
+        <div class="timer__controls" role="group" aria-label="Timer controls">
+          <button type="button" class="btn btn--start" id="timer-start" aria-label="Start timer">Start</button>
+          <button type="button" class="btn btn--stop"  id="timer-stop"  aria-label="Stop timer" disabled>Stop</button>
+          <button type="button" class="btn btn--reset" id="timer-reset" aria-label="Reset timer">Reset</button>
+        </div>
+        <form class="timer__duration-form" id="duration-form" aria-label="Set timer duration">
+          <label for="duration-input" class="timer__duration-label">Duration (minutes)</label>
+          <input
+            type="number"
+            id="duration-input"
+            class="timer__duration-input"
+            min="1"
+            max="180"
+            value="25"
+            aria-describedby="duration-error"
+          />
+          <button type="submit" class="btn btn--primary" id="duration-submit">Set</button>
+          <span id="duration-error" class="validation-error" role="alert" aria-live="polite" hidden></span>
+        </form>
+      </section>
+
+      <!-- To-Do List Section -->
+      <section id="todo-list" class="section section--todo-list" aria-label="To-Do List">
+        <h2 class="section__title">To-Do List</h2>
+        <form class="todo__add-form" id="todo-add-form" aria-label="Add a task">
+          <label for="todo-input" class="visually-hidden">New task</label>
+          <input
+            type="text"
+            id="todo-input"
+            class="todo__input"
+            placeholder="Add a new task…"
+            autocomplete="off"
+            aria-describedby="todo-error"
+          />
+          <button type="submit" class="btn btn--primary" id="todo-submit">Add</button>
+          <span id="todo-error" class="validation-error" role="alert" aria-live="polite" hidden></span>
+        </form>
+        <div class="todo__sort-wrapper">
+          <label for="todo-sort" class="todo__sort-label">Sort by:</label>
+          <select id="todo-sort" class="todo__sort-select" aria-label="Sort tasks">
+            <option value="newest" selected>Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="completed-last">Completed Last</option>
+            <option value="alpha">Alphabetical (A–Z)</option>
+          </select>
+        </div>
+        <ul id="todo-list-container" class="todo__list" aria-label="Task list" aria-live="polite"></ul>
+      </section>
+
+      <!-- Quick Links Section -->
+      <section id="quick-links" class="section section--quick-links" aria-label="Quick Links">
+        <h2 class="section__title">Quick Links</h2>
+        <form class="links__add-form" id="links-add-form" aria-label="Add a link">
+          <label for="link-label-input" class="visually-hidden">Link label</label>
+          <input
+            type="text"
+            id="link-label-input"
+            class="links__label-input"
+            placeholder="Label"
+            autocomplete="off"
+            aria-describedby="links-error"
+          />
+          <label for="link-url-input" class="visually-hidden">Link URL</label>
+          <input
+            type="text"
+            id="link-url-input"
+            class="links__url-input"
+            placeholder="https://example.com"
+            autocomplete="off"
+            aria-describedby="links-error"
+          />
+          <button type="submit" class="btn btn--primary" id="links-submit">Add</button>
+          <span id="links-error" class="validation-error" role="alert" aria-live="polite" hidden></span>
+        </form>
+        <div id="links-container" class="links__container" aria-label="Saved links"></div>
+      </section>
+
+    </main>
+
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

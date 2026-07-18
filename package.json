@@ -1,0 +1,21 @@
+{
+  "name": "todo-life-dashboard",
+  "version": "1.0.0",
+  "description": "Todo Life Dashboard — standalone client-side SPA",
+  "scripts": {
+    "test": "jest",
+    "test:pbt": "jest tests/greeting.pbt.test.js --verbose"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "fast-check": "^3.22.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "testMatch": [
+      "**/tests/**/*.test.js",
+      "**/tests/**/*.test.ts"
+    ]
+  }
+}
